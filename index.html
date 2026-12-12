@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirayo – Shop Rent Management App for Windows &amp; Mac</title>
+<meta name="description" content="Kirayo keeps every shop's rent, security, bills, receipts, WhatsApp reminders and legal notices in one app. For shop and plaza owners in Pakistan. Windows &amp; Mac. 15-day free trial.">
+<meta property="og:title" content="Kirayo – Shop Rent Management App">
+<meta property="og:description" content="Rent, security, bills, receipts, WhatsApp reminders and legal notices — all in one app. Windows &amp; Mac.">
+<meta property="og:image" content="https://kirayo.app/img/dash.webp">
+<meta property="og:url" content="https://kirayo.app/">
+<meta name="theme-color" content="#0B1B33">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1B33; --navy2:#0F2444; --navy3:#14305A; --ink:#E9EEF6; --mute:#9FB0C8;
+  --gold:#F5A524; --gold2:#FFC45C; --green:#25D366; --line:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--navy);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.ur{font-family:"Noto Nastaliq Urdu",serif;direction:rtl;line-height:2.1}
+.hero .ur,.show .ur,.contact .ur{text-align:left}
+.show .shot img{max-height:620px;width:100%;object-fit:cover;object-position:top}
+.gold{color:var(--gold)}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(11,27,51,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:22px}
+.brand img{width:38px;height:38px;border-radius:9px}
+.brand b{color:var(--gold);font-weight:700}
+.links{display:flex;gap:28px;font-size:15px;color:var(--mute)}
+.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;padding:12px 22px;border-radius:12px;transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer;border:0}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#1a1300;box-shadow:0 8px 24px rgba(245,165,36,.28)}
+.btn-gold:hover{background:var(--gold2)}
+.btn-wa{background:var(--green);color:#04210f;box-shadow:0 8px 24px rgba(37,211,102,.22)}
+.btn-ghost{border:1px solid rgba(255,255,255,.22);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.btn svg{width:19px;height:19px;flex:none}
+.nav .btn{padding:9px 16px;font-size:14px}
+
+/* offer bar */
+.offer-bar{background:linear-gradient(90deg,#F5A524,#FFC45C);color:#1a1300;text-align:center;font-weight:600;font-size:14px;padding:9px 16px}
+.offer-bar a{text-decoration:underline}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:72px 0 40px}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:760px;height:760px;background:radial-gradient(circle,rgba(245,165,36,.16),transparent 62%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-200px;top:120px;width:620px;height:620px;background:radial-gradient(circle,rgba(80,120,255,.16),transparent 62%);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr 1.1fr;gap:46px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:rgba(245,165,36,.1);border:1px solid rgba(245,165,36,.3);padding:6px 13px;border-radius:99px}
+h1{font-size:54px;line-height:1.1;font-weight:800;margin:20px 0 6px;letter-spacing:-.02em}
+h1 span{color:var(--gold)}
+.hero .ur{font-size:30px;color:#fff;margin:4px 0 14px}
+.lead{font-size:18px;color:var(--mute);max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 22px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mute)}
+.ticks span::before{content:"✓";color:var(--gold);font-weight:700;margin-right:7px}
+.shot{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 6px rgba(255,255,255,.03)}
+.hero .shot{transform:perspective(1400px) rotateY(-6deg) rotateX(2deg)}
+
+/* sections */
+section{padding:84px 0}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 48px}
+.sec-head h2{font-size:38px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.sec-head p{color:var(--mute);margin-top:10px;font-size:17px}
+.sec-head .ur{font-size:22px;color:var(--gold);margin-top:6px}
+.alt{background:linear-gradient(180deg,var(--navy2),var(--navy))}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:18px;padding:26px}
+.card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:23px;background:rgba(245,165,36,.12);border:1px solid rgba(245,165,36,.28);margin-bottom:16px}
+.card h3{font-size:18px;font-weight:600;margin-bottom:6px}
+.card p{font-size:15px;color:var(--mute)}
+
+/* showcase */
+.show{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;margin-bottom:84px}
+.show:last-child{margin-bottom:0}
+.show.rev .txt{order:2}
+.show .txt h3{font-size:30px;line-height:1.25;font-weight:700;margin:12px 0}
+.show .txt p{color:var(--mute);font-size:16px}
+.show .txt .ur{font-size:21px;color:#fff;margin-top:8px}
+.show ul{list-style:none;margin-top:16px}
+.show li{padding:5px 0;color:var(--ink);font-size:15px}
+.show li::before{content:"✓";color:var(--gold);font-weight:700;margin-right:10px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;max-width:900px;margin:0 auto}
+.plan{border-radius:22px;padding:32px;border:1px solid var(--line);background:rgba(255,255,255,.03);position:relative}
+.plan.main{background:linear-gradient(160deg,#18386a,#0f2444 60%);border-color:rgba(245,165,36,.45);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.plan h3{font-size:20px;font-weight:600}
+.plan .sub{color:var(--mute);font-size:14px}
+.amt{font-size:44px;font-weight:800;margin:18px 0 4px;letter-spacing:-.02em}
+.amt small{font-size:16px;font-weight:500;color:var(--mute)}
+.was{color:var(--mute);text-decoration:line-through;font-size:20px;font-weight:600}
+.badge{position:absolute;top:-14px;right:24px;background:var(--gold);color:#1a1300;font-weight:700;font-size:13px;padding:6px 14px;border-radius:99px}
+.plan ul{list-style:none;margin:20px 0 26px}
+.plan li{padding:6px 0;font-size:15px;border-bottom:1px dashed rgba(255,255,255,.07)}
+.plan li::before{content:"✓";color:var(--gold);font-weight:700;margin-right:10px}
+.plan .btn{width:100%;justify-content:center}
+.ends{font-size:13px;color:var(--gold2);margin-top:4px;font-weight:500}
+.addons{max-width:900px;margin:34px auto 0;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.addons h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:18px 24px 8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 24px;border-top:1px solid var(--line)}
+.row b{font-weight:600}
+.row span{display:block;font-size:13px;color:var(--mute)}
+.row .p{font-weight:700;color:var(--gold);white-space:nowrap}
+.note{text-align:center;color:var(--mute);font-size:13px;margin-top:14px}
+
+/* download */
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:860px;margin:0 auto}
+.dlc{border:1px solid var(--line);border-radius:20px;padding:28px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:14px}
+.dlc h3{display:flex;align-items:center;gap:12px;font-size:21px}
+.dlc h3 svg{width:30px;height:30px}
+.dlc p{color:var(--mute);font-size:14px;flex:1}
+.dl-more{text-align:center;margin-top:18px;font-size:14px;color:var(--mute)}
+.dl-more a{color:var(--gold);text-decoration:underline}
+
+/* contact */
+.contact{background:linear-gradient(135deg,#17345f,#0d213f);border:1px solid rgba(245,165,36,.3);border-radius:26px;padding:48px;display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
+.contact h2{font-size:34px;line-height:1.2;font-weight:700}
+.contact .ur{font-size:22px;margin:8px 0 10px}
+.contact p{color:var(--mute)}
+.clist{display:flex;flex-direction:column;gap:12px}
+.ci{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-weight:500}
+.ci:hover{background:rgba(255,255,255,.09)}
+.ci svg{width:22px;height:22px;flex:none}
+.ci small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+
+footer{border-top:1px solid var(--line);padding:30px 0;margin-top:70px;color:var(--mute);font-size:14px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.social{display:flex;gap:10px}
+.social a{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.social a:hover{background:rgba(245,165,36,.18)}
+.social svg{width:18px;height:18px;fill:#fff}
+
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+
+@media (max-width:960px){
+  .hero-grid,.show,.contact{grid-template-columns:1fr}
+  .show.rev .txt{order:0}
+  .hero .shot{transform:none}
+  .feat{grid-template-columns:1fr 1fr}
+  .price-grid,.dl{grid-template-columns:1fr}
+  .links{display:none}
+  h1{font-size:40px}
+  .sec-head h2{font-size:30px}
+}
+@media (max-width:600px){
+  .feat{grid-template-columns:1fr}
+  h1{font-size:34px}
+  .hero .ur{font-size:24px}
+  section{padding:60px 0}
+  .contact{padding:28px}
+  .nav .btn span{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="offer-bar" id="offerBar">🎉 Launch offer: <b>25% OFF</b> — Full Licence <b>Rs 75,000</b> <s>Rs 100,000</s> · only till 25 December · <a href="#pricing">See details</a></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><img src="logo.svg" alt="Kirayo logo"><span>Kir<b>a</b>yo</span></a>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#download">Download</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/923218420443?text=Assalam-o-Alaikum%2C%20I%20want%20a%20free%20demo%20of%20Kirayo." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span>Free demo</span></a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">🔑 Shop Rent Management</span>
+      <h1>Every shop's rent<br>in <span>one app.</span></h1>
+      <p class="ur">دکانوں کے کرایے کا مکمل حساب</p>
+      <p class="lead">Rent, security, bills, receipts, WhatsApp reminders and legal notices — Kirayo keeps it all organised for shop &amp; plaza owners. No more registers, no more guesswork.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>Download free trial</a>
+        <a class="btn btn-ghost" href="#features">See features</a>
+      </div>
+      <div class="ticks"><span>15 days free</span><span>Windows &amp; Mac</span><span>Urdu &amp; English</span><span>Your data stays on your computer</span></div>
+    </div>
+    <div class="shot"><img src="img/dash.webp" width="1440" height="840" alt="Kirayo dashboard showing today's rent received, monthly rent and pending tenants"></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Features</span>
+      <h2>Everything a landlord needs</h2>
+      <p class="ur">مالک دکان کی ہر ضرورت، ایک ہی جگہ</p>
+    </div>
+    <div class="feat">
+      <div class="card"><div class="ic">💰</div><h3>Rent &amp; receipts</h3><p>Record rent in seconds and print or share a proper receipt for every payment.</p></div>
+      <div class="card"><div class="ic">🛡️</div><h3>Security instalments</h3><p>Track security deposits paid in parts — total, received and balance for each tenant.</p></div>
+      <div class="card"><div class="ic">💬</div><h3>WhatsApp invoices</h3><p>Send invoices and receipts to tenants on WhatsApp straight from the app.</p></div>
+      <div class="card"><div class="ic">⏰</div><h3>Late rent reminders</h3><p>See who hasn't paid at a glance and send polite reminders before it piles up.</p></div>
+      <div class="card"><div class="ic">⚖️</div><h3>Legal notices</h3><p>Ready-made rent-arrears notices in Urdu or English, with a dispatch record.</p></div>
+      <div class="card"><div class="ic">⚡</div><h3>Bills</h3><p>Electricity, water and gas — split per shop, add them up and track what's received.</p></div>
+      <div class="card"><div class="ic">📊</div><h3>Monthly reports</h3><p>Live dashboard plus month-end reports: received, pending and the full picture.</p></div>
+      <div class="card"><div class="ic">📝</div><h3>Rent agreements <small class="gold">add-on</small></h3><p>Urdu rent agreements printed for stamp paper, with yearly renewal reminders.</p></div>
+      <div class="card"><div class="ic">🧾</div><h3>Tax &amp; salaries <small class="gold">add-ons</small></h3><p>Cantonment ARV, property &amp; income tax, plus staff salaries, advances and slips.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section>
+  <div class="wrap">
+    <div class="show">
+      <div class="txt">
+        <span class="tag">Receipts</span>
+        <h3>A proper receipt for every rupee</h3>
+        <p>Each payment gets a numbered rent &amp; security receipt with the month, amount in words, balance and security status.</p>
+        <p class="ur">ہر ادائیگی کی پکی رسید</p>
+        <ul><li>Print, save as PDF or send on WhatsApp</li><li>Shows rent and security balance together</li><li>Amount written in words</li></ul>
+      </div>
+      <div class="shot"><img src="img/rcpt.webp" width="1000" height="939" loading="lazy" alt="Kirayo rent and security receipt"></div>
+    </div>
+
+    <div class="show rev">
+      <div class="txt">
+        <span class="tag">Late rent</span>
+        <h3>Know exactly who owes what</h3>
+        <p>Every tenant, every shop, rent payable and security balance in one clear list — so nothing slips through.</p>
+        <p class="ur">کس کا کتنا کرایہ باقی ہے، فوراً معلوم</p>
+        <ul><li>Search by tenant, shop number or phone</li><li>One tenant, many shops — handled</li><li>Remind on WhatsApp in one tap</li></ul>
+      </div>
+      <div class="shot"><img src="img/late.webp" width="1200" height="638" loading="lazy" alt="Kirayo list of tenants with rent payable and security balance"></div>
+    </div>
+
+    <div class="show">
+      <div class="txt">
+        <span class="tag">Legal notices</span>
+        <h3>Legal notices without the lawyer's wait</h3>
+        <p>Generate a rent-arrears notice in Urdu or English with the tenant's details and dues filled in automatically.</p>
+        <p class="ur">اردو یا انگریزی میں لیگل نوٹس</p>
+        <ul><li>A4 print-ready</li><li>Send by WhatsApp or keep a dispatch record</li><li>Dues table filled in for you</li></ul>
+      </div>
+      <div class="shot"><img src="img/notice.webp" width="900" height="1025" loading="lazy" alt="Kirayo legal notice in Urdu"></div>
+    </div>
+
+    <div class="show rev">
+      <div class="txt">
+        <span class="tag">Bills</span>
+        <h3>Electricity, water &amp; gas — sorted</h3>
+        <p>Enter each shop's bills, see the total and record what's been received. No more calculator and register.</p>
+        <p class="ur">بجلی، پانی اور گیس کے بل</p>
+        <ul><li>Per-shop totals</li><li>Received vs. pending</li><li>Previous balance carried forward</li></ul>
+      </div>
+      <div class="shot"><img src="img/bills.webp" width="1200" height="714" loading="lazy" alt="Kirayo bills screen with electricity, water and gas per shop"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Pricing</span>
+      <h2>Simple, one-time pricing</h2>
+      <p>Try everything free for 15 days. Buy once — no monthly fee.</p>
+    </div>
+    <div class="price-grid">
+      <div class="plan">
+        <h3>Free Trial</h3>
+        <div class="sub">15 days · all features</div>
+        <div class="amt">FREE</div>
+        <ul><li>All features open</li><li>No card needed</li><li>Your data stays on your computer</li><li>Windows &amp; Mac</li></ul>
+        <a class="btn btn-ghost" href="#download">Download trial</a>
+      </div>
+      <div class="plan main">
+        <span class="badge" id="offerBadge">25% OFF · Launch offer</span>
+        <h3>Kirayo Full Licence</h3>
+        <div class="sub">One-time · 1 computer · Windows or Mac</div>
+        <div class="amt"><span id="price">Rs 75,000</span> <span class="was" id="was">Rs 100,000</span></div>
+        <div class="ends" id="ends">⏳ Offer ends 25 December 2026</div>
+        <ul><li>Rent, security &amp; bills</li><li>Receipts &amp; monthly reports</li><li>WhatsApp invoices &amp; reminders</li><li>Legal notices (Urdu / English)</li><li>First year support &amp; updates free</li></ul>
+        <a class="btn btn-gold" href="https://wa.me/923218420443?text=Assalam-o-Alaikum%2C%20I%20want%20to%20buy%20the%20Kirayo%20Full%20Licence." target="_blank" rel="noopener">Buy on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="addons">
+      <h4>Add-ons</h4>
+      <div class="row"><div><b>Rent Agreement</b><span>Urdu, stamp-paper print, yearly renewal</span></div><div class="p">Rs 15,000</div></div>
+      <div class="row"><div><b>Tax</b><span>Cantonment ARV, property &amp; income tax</span></div><div class="p">Rs 15,000</div></div>
+      <div class="row"><div><b>Salaries</b><span>Advances, cuts, slips, reports</span></div><div class="p">Rs 20,000</div></div>
+      <div class="row"><div><b>All 3 Add-ons Package</b><span>Save Rs 10,000</span></div><div class="p">Rs 40,000</div></div>
+      <h4>Services</h4>
+      <div class="row"><div><b>Setup &amp; Training</b><span>Install, data entry, train your accountant</span></div><div class="p">Rs 10,000</div></div>
+      <div class="row"><div><b>Extra Computer Licence</b><span>Same owner, additional PC</span></div><div class="p">Rs 25,000</div></div>
+      <div class="row"><div><b>Yearly Support &amp; Updates</b><span>First year free</span></div><div class="p">Rs 15,000 / yr</div></div>
+    </div>
+    <p class="note">All prices in PKR.</p>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="download">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Download</span>
+      <h2>Start your 15-day free trial</h2>
+      <p class="ur">پندرہ دن مفت آزمائیں</p>
+    </div>
+    <div class="dl">
+      <div class="dlc">
+        <h3><svg viewBox="0 0 24 24" fill="#4FA8FF"><path d="M3 5.5 10.5 4.5v7H3zm0 13 7.5 1v-7H3zm8.5 1.2L21 21v-8.5h-9.5zm0-15.4v7.2H21V3z"/></svg>Windows</h3>
+        <p>Installer for Windows 10 &amp; 11. Download, double-click and follow the steps.</p>
+        <a class="btn btn-gold" href="https://github.com/njadoon-prog/kirayo/releases/download/v34/Kirayo-Setup.exe">Download for Windows</a>
+      </div>
+      <div class="dlc">
+        <h3><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.3-.9-1.7 0-3.2 1-4.1 2.5-1.8 3-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-4.2zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</h3>
+        <p>For macOS. Download the zip, open it and drag Kirayo to your Applications folder.</p>
+        <a class="btn btn-gold" href="https://github.com/njadoon-prog/kirayo/releases/download/v34/Kirayo-Mac.zip">Download for Mac</a>
+      </div>
+    </div>
+    <p class="dl-more">Older PC or need help installing? <a href="https://wa.me/923218420443?text=Assalam-o-Alaikum%2C%20I%20need%20help%20installing%20Kirayo." target="_blank" rel="noopener">Message us on WhatsApp</a> · <a href="https://github.com/njadoon-prog/kirayo/releases/latest" target="_blank" rel="noopener">All downloads</a></p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <span class="tag">Contact</span>
+        <h2>Want to see it on your own shops?</h2>
+        <p class="ur">مفت ڈیمو کے لیے واٹس ایپ کریں</p>
+        <p>Send us a message and we'll show you Kirayo with a live demo — Lahore and all over Pakistan.</p>
+      </div>
+      <div class="clist">
+        <a class="ci" href="https://wa.me/923218420443?text=Assalam-o-Alaikum%2C%20I%20want%20a%20free%20demo%20of%20Kirayo." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><div>0321-8420443<small>WhatsApp · free demo</small></div></a>
+        <a class="ci" href="mailto:info@kirayo.app"><svg viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div>info@kirayo.app<small>Email</small></div></a>
+        <a class="ci" href="https://instagram.com/kirayo.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C"/></svg><div>@kirayo.app<small>Instagram</small></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand" style="font-size:18px"><img src="logo.svg" alt="" style="width:30px;height:30px"><span>Kir<b>a</b>yo</span> <span style="font-weight:400;font-size:13px;color:var(--mute);margin-left:8px">© 2026 · Shop Rent Management</span></div>
+    <div class="social">
+      <a href="https://instagram.com/kirayo.app" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.4c-.1-1.6-.4-3-1.6-4.2C19.2 2 17.7 1.7 16.1 1.6 14.5 1.5 9.5 1.5 7.9 1.6 6.3 1.7 4.9 2 3.7 3.2 2.5 4.4 2.2 5.8 2.1 7.4 2 9 2 14 2.1 15.6c.1 1.6.4 3 1.6 4.2 1.2 1.2 2.6 1.5 4.2 1.6 1.6.1 6.6.1 8.2 0 1.6-.1 3-.4 4.2-1.6 1.2-1.2 1.5-2.6 1.6-4.2.1-1.6.1-6.6 0-8.2z"/></svg></a>
+      <a href="https://www.youtube.com/@kirayo_app" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z"/></svg></a>
+      <a href="https://www.tiktok.com/@kirayo.app" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.4a2.9 2.9 0 1 1-2-2.7V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8.2 8.2 0 0 0 4.8 1.5V6.8z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/923218420443?text=Assalam-o-Alaikum%2C%20I%20want%20a%20free%20demo%20of%20Kirayo." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+
+<script>
+// Launch offer runs until the end of 25 Dec 2026 (Pakistan time). After that the page shows the normal price.
+(function(){
+  var end = new Date('2026-12-26T00:00:00+05:00');
+  if (new Date() >= end) {
+    ['offerBar','offerBadge','was','ends'].forEach(function(id){var e=document.getElementById(id); if(e) e.remove();});
+    document.getElementById('price').textContent = 'Rs 100,000';
+  }
+})();
+</script>
+</body>
+</html>
